@@ -83,7 +83,7 @@ export const menuItems = [
   { id: 7, category: "chicken_shawarma", name: "شاورما ايطالي", description: "بخبز سياحي محمص مع صوصنا الخاص، شاورما دجاج، فلفل ألوان طازج، فطر، ذرة، وجبنة ذائبة.", price: 700, image: IMG.italianShawarma },
   { id: 8, category: "chicken_shawarma", name: "شاورما اكسترا", description: "شاورما دجاج غنية بخبز الصاج، مع الفطر، الذرة، الجبنة الذائبة، والصوص اللذيذ.", price: 700, image: IMG.extraChickenShawarma },
   { id: 9, category: "chicken_shawarma", name: "فتة شاورمة", description: "طبقات من الخبز المقلي والأرز الأبيض مع شاورما الدجاج، مغطاة بصوص الطحينية والمكسرات المحمصة.", price: 500, image: IMG.chickenFatteh },
-  { id: 10, category: "chicken_shawarma", name: "شاورما شيك", description: "شاورما دجاج مع بطاطا مقرمشة، بندورة، خس، مخلل، مغطاة بصوص الرانش والباربيكيو.", price: 350, image: IMG.shawarmaChic },
+  { id: 10, category: "chicken_shawarma", name: "شاورما شيك", description: "شاورما دجاج مع بطاطا مقرمشة، بندورة، خس، مخلل، مغطاة بصوص الرانش والباربيكيو.", price: 400, image: IMG.shawarmaChic },
 
   // meat_shawarma
   { id: 11, category: "meat_shawarma", name: "خرتوشة", description: "", price: 200, image: IMG.meatKhartoucha },
@@ -107,9 +107,9 @@ export const menuItems = [
 
   // grilled_chicken
   { id: 28, category: "grilled_chicken", name: "دجاجة كامل", description: "دجاج مشوي على الأصول يقدم مع خضار مشكلة وصوص المطعم الخاص.", price: 1400, image: IMG.halfGrilledChickenBbs },
-  { id: 29, category: "grilled_chicken", name: "نصف دجاجة", description: "نصف دجاجة مشوية بعناية، تقدم مع خضار مشكلة وصوصنا السري.", price: 700, image: IMG.halfGrilledChickenBbs },
+  { id: 29, category: "grilled_chicken", name: "نصف دجاجة", description: "نصف دجاجة مشوية بعناية، تقدم مع خضار مشكلة وصوصنا السري.", price: 750, image: IMG.halfGrilledChickenBbs },
   { id: 65, category: "grilled_chicken", name: "دجاج مسحب", description: "", price: 1600, image: IMG.halfGrilledChickenBbs },
-  { id: 66, category: "grilled_chicken", name: "نصف مسحب", description: "", price: 800, image: IMG.halfGrilledChickenBbs },
+  { id: 66, category: "grilled_chicken", name: "نصف مسحب", description: "", price: 850, image: IMG.halfGrilledChickenBbs },
 
   // rice
   { id: 32, category: "rice", name: "رز كبسة", description: "", price: 250, image: IMG.kabsaRice },
