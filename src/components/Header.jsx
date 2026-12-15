@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Globe } from "lucide-react";
+import { Menu, X, Globe, SlidersHorizontal } from "lucide-react";
 import { Button } from "./ui/Button";
 import { restaurant } from "../data/restaurant";
 import logoImg from "../assets/bbs logo white no bg.png";
@@ -53,6 +53,9 @@ export function Header() {
               </a>
             ))}
             <div className="w-px h-6 bg-white/10 mx-2" />
+            <a href="?admin=1" className="flex items-center gap-2 text-sm font-display uppercase tracking-widest text-offwhite/80 hover:text-ember transition-colors duration-300">
+              <SlidersHorizontal size={17} /> الإدارة
+            </a>
             <div className="relative group">
               <button className="flex items-center gap-2 text-offwhite/80 hover:text-ember transition-colors duration-300">
                 <Globe size={20} />
@@ -128,6 +131,8 @@ export function Header() {
                 {t(link.key)}
               </a>
             ))}
+
+            <a href="?admin=1" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2 text-xl font-display tracking-widest text-ember-warm"><SlidersHorizontal size={21} /> الإدارة</a>
 
             <Button href={restaurant.whatsapp} target="_blank" rel="noopener noreferrer" variant="primary" className="mt-8 w-64">
               {t("common.orderWhatsapp")}

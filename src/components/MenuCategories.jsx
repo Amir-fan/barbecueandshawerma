@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { heroCategories } from "../data/menu";
 import { useLanguage } from "../context/LanguageContext";
+import { useMenu } from "../context/MenuContext";
 
 // Carefully matched food images — each one is actually that category
 const CAT_IMAGES = {
@@ -17,10 +16,21 @@ const featured = ["chicken_shawarma", "meat_shawarma"];
 
 export function MenuCategories() {
   const { t } = useLanguage();
+  const { menuCategories } = useMenu();
   const [hovered, setHovered] = useState(null);
 
-  const featuredCats  = heroCategories.filter(c => featured.includes(c.id));
-  const secondaryCats = heroCategories.filter(c => !featured.includes(c.id));
+  const featuredCats = menuCategories.filter((category) => featured.includes(category.id));
+  const secondaryCats = menuCategories.filter((category) => !featured.includes(category.id));
+  const categoryLabel = (category) => {
+    const key = `menuCategories.${category.id}.label`;
+    const value = t(key);
+    return value === key ? category.label : value;
+  };
+  const categoryDescription = (category) => {
+    const key = `menuCategories.${category.id}.description`;
+    const value = t(key);
+    return value === key ? category.description : value;
+  };
 
   return (
     <section
@@ -52,8 +62,8 @@ export function MenuCategories() {
             >
               {/* Food photo */}
               <img
-                src={CAT_IMAGES[cat.id]}
-                alt={t(`menuCategories.${cat.id}.label`)}
+                src={CAT_IMAGES[cat.id] || "/menu-images/chickenSandwich.jpg"}
+                alt={categoryLabel(cat)}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
               />
               {/* Tiny dark overlay — just enough, not heavy */}
@@ -65,10 +75,10 @@ export function MenuCategories() {
               <div className="absolute bottom-0 inset-x-0 p-6 md:p-8 flex items-end justify-between">
                 <div>
                   <h3 className="font-display font-black text-3xl md:text-4xl lg:text-5xl text-offwhite uppercase tracking-tight leading-none">
-                    {t(`menuCategories.${cat.id}.label`)}
+                    {categoryLabel(cat)}
                   </h3>
-                  {t(`menuCategories.${cat.id}.description`) && (
-                    <p className="font-body text-sm text-offwhite/55 mt-2 font-light">{t(`menuCategories.${cat.id}.description`)}</p>
+                  {categoryDescription(cat) && (
+                    <p className="font-body text-sm text-offwhite/55 mt-2 font-light">{categoryDescription(cat)}</p>
                   )}
                 </div>
                 <span className={`font-display text-xl text-ember transition-all duration-300 ${
@@ -91,8 +101,8 @@ export function MenuCategories() {
             >
               {/* Food photo */}
               <img
-                src={CAT_IMAGES[cat.id]}
-                alt={t(`menuCategories.${cat.id}.label`)}
+                src={CAT_IMAGES[cat.id] || "/menu-images/chickenSandwich.jpg"}
+                alt={categoryLabel(cat)}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
               />
               {/* Tiny dark overlay */}
@@ -101,7 +111,7 @@ export function MenuCategories() {
 
               <div className="absolute bottom-0 inset-x-0 p-4">
                 <span className="font-display font-bold text-lg md:text-xl lg:text-2xl text-offwhite uppercase tracking-tight leading-none">
-                  {t(`menuCategories.${cat.id}.label`)}
+                  {categoryLabel(cat)}
                 </span>
               </div>
             </a>

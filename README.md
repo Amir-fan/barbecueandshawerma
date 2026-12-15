@@ -1,16 +1,36 @@
-# React + Vite
+# BBS Menu
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Restaurant site and shared menu control panel. The public menu is readable by everyone; only approved administrators can change its prices, items, categories, and photos.
 
-Currently, two official plugins are available:
+## Free shared database setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This project uses Supabase's free tier for Postgres, Auth, Realtime, and menu-image storage. It is a hosted service, so creating the project and first administrator account must be done by the account owner.
 
-## React Compiler
+1. Create a free project at [Supabase](https://supabase.com/dashboard).
+2. Open **SQL Editor**, paste and run [supabase/schema.sql](./supabase/schema.sql).
+3. In **Authentication → Users**, create the first user with an email and strong password.
+4. Copy that user’s UUID and run this SQL in the SQL Editor:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+   ```sql
+   insert into public.menu_admins (user_id) values ('PASTE_AUTH_USER_UUID_HERE');
+   ```
 
-## Expanding the Oxlint configuration
+5. Copy `.env.example` to `.env.local`, then set the **Project URL** and **Publishable key** from Supabase’s **Connect** panel. Do not use a secret/service-role key in the browser, and never commit `.env.local`.
+6. Run `npm run dev`, open `/?admin=1`, sign in, and press **نشر المنيو الحالي** once. The existing menu becomes the shared live menu.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The free plan is suitable for this small menu: it currently includes 500 MB database storage, 1 GB file storage, and 50,000 monthly active users. Free projects pause after one week without activity, so visit the dashboard/site periodically or use a paid service if that downtime is unacceptable.
+
+## Development
+
+```bash
+npm install
+npm run dev
+```
+
+Checks:
+
+```bash
+npm run test
+npm run lint
+npm run build
+```

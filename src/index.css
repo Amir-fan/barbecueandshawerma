@@ -75,3 +75,53 @@
     border-bottom: 1px solid rgba(240, 234, 224, 0.05);
   }
 }
+
+@layer components {
+  .admin-input {
+    @apply w-full rounded-lg border border-white/10 bg-black/25 px-4 py-3.5 text-offwhite outline-none transition placeholder:text-white/25 focus:border-ember/70 focus:bg-black/35 focus:ring-4 focus:ring-ember/10;
+  }
+
+  .admin-shell {
+    background-color: #0c0b09;
+    background-image: linear-gradient(rgba(240, 234, 224, 0.025) 1px, transparent 1px);
+    background-size: 100% 4.5rem;
+  }
+
+  .admin-hero {
+    position: relative;
+    background: #151412;
+    border-top: 3px solid #B8451A;
+  }
+
+  .admin-kicker {
+    @apply text-[11px] font-bold tracking-[0.2em] text-ember-warm;
+  }
+
+  .admin-stat {
+    @apply flex items-center gap-4 rounded-xl border border-white/10 bg-[#151412] p-5;
+  }
+
+  .admin-stat strong {
+    @apply block font-display text-3xl leading-none text-offwhite;
+  }
+
+  .admin-stat span {
+    @apply mt-1 block text-sm text-white/45;
+  }
+
+  .admin-chip {
+    @apply inline-flex items-center gap-2 rounded-md border border-white/10 bg-black/20 px-3.5 py-2 text-sm font-semibold text-white/55 transition hover:border-white/25 hover:bg-white/5 hover:text-offwhite;
+  }
+
+  .admin-chip span {
+    @apply rounded-sm bg-white/10 px-1.5 py-0.5 text-[10px] text-white/50;
+  }
+
+  .admin-chip-active {
+    @apply border-ember bg-ember text-white shadow-lg shadow-ember/20 hover:border-ember hover:bg-ember hover:text-white;
+  }
+
+  .admin-action {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-black/20 px-4 py-4 text-sm font-semibold text-offwhite/75 transition hover:border-ember/60 hover:bg-ember/10 hover:text-ember-warm;
+  }
+}

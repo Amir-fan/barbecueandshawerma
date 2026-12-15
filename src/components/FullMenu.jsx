@@ -1,20 +1,31 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Section, SectionHeading } from "./ui/Section";
-import { Button } from "./ui/Button";
-import { menuCategories, menuItems } from "../data/menu";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Check } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { useCart } from "../context/CartContext";
+import { useMenu } from "../context/MenuContext";
 
 export function FullMenu() {
   const { t, currentLanguage } = useLanguage();
   const { addToCart } = useCart();
-  const [activeCategory, setActiveCategory] = useState(menuCategories[0].id);
+  const { menuCategories, menuItems } = useMenu();
+  const [activeCategory, setActiveCategory] = useState(menuCategories[0]?.id ?? "");
   const filteredItems = menuItems.filter(item => item.category === activeCategory);
+
+  useEffect(() => {
+    if (!menuCategories.some((category) => category.id === activeCategory)) {
+      setActiveCategory(menuCategories[0]?.id ?? "");
+    }
+  }, [activeCategory, menuCategories]);
   
   const formatPrice = (price) => {
     return new Intl.NumberFormat(currentLanguage === 'ar' ? 'ar-SY' : 'en-US').format(price) + ' ' + t('common.currency');
+  };
+
+  const translatedValue = (key, fallback) => {
+    const value = t(key);
+    return value === key ? fallback : value;
   };
 
   const AddToCartBtn = ({ item }) => {
@@ -72,7 +83,7 @@ export function FullMenu() {
                 transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
               />
             )}
-            <span className="relative z-10">{t(`menuCategories.${cat.id}.label`)}</span>
+            <span className="relative z-10">{translatedValue(`menuCategories.${cat.id}.label`, cat.label)}</span>
           </button>
         ))}
       </div>
@@ -99,20 +110,20 @@ export function FullMenu() {
                 {/* Mobile Image (visible only on small screens) */}
                 <div className="md:hidden w-full h-56 rounded-3xl overflow-hidden mb-2 relative">
                   <div className="absolute inset-0 bg-gradient-to-t from-charcoal-dark/80 to-transparent z-10" />
-                  <img src={item.image} alt={item.name} className="w-full h-full object-cover opacity-80" />
+                  <img src={item.image || "/menu-images/chickenSandwich.jpg"} alt={item.name} className="w-full h-full object-cover opacity-80" />
                 </div>
 
                 {/* Desktop hover image reveal (v0/21st.dev style) */}
                 <div className="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-48 opacity-0 scale-50 group-hover:opacity-100 group-hover:scale-100 transition-all duration-500 pointer-events-none z-10 rounded-[2rem] overflow-hidden shadow-2xl rotate-3 group-hover:rotate-0">
-                  <img src={item.image} alt="" className="w-full h-full object-cover" />
+                  <img src={item.image || "/menu-images/chickenSandwich.jpg"} alt="" className="w-full h-full object-cover" />
                 </div>
 
                 <div className="flex-1 z-20">
                   <h3 className="font-display text-3xl md:text-4xl text-offwhite uppercase tracking-tighter group-hover:text-ember transition-colors duration-300">
-                    {t(`menuItems.${item.id}.name`)}
+                    {translatedValue(`menuItems.${item.id}.name`, item.name)}
                   </h3>
                   <p className="text-offwhite/50 font-body font-light text-base md:text-lg mt-2 max-w-lg">
-                    {t(`menuItems.${item.id}.description`)}
+                    {translatedValue(`menuItems.${item.id}.description`, item.description)}
                   </p>
                 </div>
 

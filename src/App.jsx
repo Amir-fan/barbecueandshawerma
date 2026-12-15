@@ -10,8 +10,16 @@ import { LanguageSelectionScreen } from "./components/LanguageSelectionScreen";
 import { WhatsAppSticky } from "./components/WhatsAppSticky";
 import { CartWidget } from "./components/CartWidget";
 import { CartDrawer } from "./components/CartDrawer";
+import { AdminAccess } from "./components/AdminAccess";
 
 export default function App() {
+  const adminMode = new URLSearchParams(window.location.search).get("admin");
+  const isAdmin = adminMode === "1" || adminMode === "preview";
+
+  if (isAdmin) {
+    return <AdminAccess previewMode={adminMode === "preview"} />;
+  }
+
   return (
     <>
       <LanguageSelectionScreen />

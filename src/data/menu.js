@@ -73,13 +73,13 @@ const IMG = {
 
 export const menuItems = [
   // chicken_shawarma
-  { id: 1, category: "chicken_shawarma", name: "خرتوشة", description: "", price: 100, image: IMG.chickenKhartoucha },
-  { id: 2, category: "chicken_shawarma", name: "صندويشة شاورما", description: "", price: 250, image: IMG.chickenSandwichBbs },
-  { id: 59, category: "chicken_shawarma", name: "كريزي شاورما", description: "", price: 280, image: IMG.crazyShawarma },
+  { id: 1, category: "chicken_shawarma", name: "خرتوشة", description: "", price: 125, image: IMG.chickenKhartoucha },
+  { id: 2, category: "chicken_shawarma", name: "صندويشة شاورما", description: "", price: 280, image: IMG.chickenSandwichBbs },
+  { id: 59, category: "chicken_shawarma", name: "كريزي شاورما", description: "", price: 300, image: IMG.crazyShawarma },
   { id: 61, category: "chicken_shawarma", name: "كيلو شاورما دجاج", description: "", price: 1500, image: IMG.shawarma1 },
   { id: 4, category: "chicken_shawarma", name: "كزابلانكا", description: "مزيج بخبز الصاج والسياحي مع شاورما الدجاج، مخلل، بندورة مشوية، بيواز، دبس الرمان، وصوص مميز.", price: 280, image: IMG.chickenSandwichBbs },
-  { id: 5, category: "chicken_shawarma", name: "شاورما صمون", description: "", price: 280, image: IMG.shawarma1 },
-  { id: 6, category: "chicken_shawarma", name: "وجبة شاورما عربي", description: "", price: 600, image: IMG.chickenArabic },
+  { id: 5, category: "chicken_shawarma", name: "شاورما صمون", description: "", price: 300, image: IMG.shawarma1 },
+  { id: 6, category: "chicken_shawarma", name: "وجبة شاورما عربي", description: "", price: 650, image: IMG.chickenArabic },
   { id: 7, category: "chicken_shawarma", name: "شاورما ايطالي", description: "بخبز سياحي محمص مع صوصنا الخاص، شاورما دجاج، فلفل ألوان طازج، فطر، ذرة، وجبنة ذائبة.", price: 700, image: IMG.italianShawarma },
   { id: 8, category: "chicken_shawarma", name: "شاورما اكسترا", description: "شاورما دجاج غنية بخبز الصاج، مع الفطر، الذرة، الجبنة الذائبة، والصوص اللذيذ.", price: 700, image: IMG.extraChickenShawarma },
   { id: 9, category: "chicken_shawarma", name: "فتة شاورمة", description: "طبقات من الخبز المقلي والأرز الأبيض مع شاورما الدجاج، مغطاة بصوص الطحينية والمكسرات المحمصة.", price: 500, image: IMG.chickenFatteh },
@@ -96,18 +96,20 @@ export const menuItems = [
   { id: 18, category: "meat_shawarma", name: "فتة", description: "فتة شهية من الخبز المقلي والأرز مع شاورما اللحم، مزينة بصوص الطحينية والمكسرات.", price: 700, image: IMG.meatFatteh },
 
   // barbecue
-  { id: 19, category: "barbecue", name: "كباب دجاج", description: "", price: 1000, image: IMG.grill2 },
-  { id: 20, category: "barbecue", name: "كبة عل سيخ", description: "", price: 1000, image: IMG.grill1 },
-  { id: 21, category: "barbecue", name: "شيش", description: "", price: 1200, image: IMG.chicken },
-  { id: 24, category: "barbecue", name: "جوانح", description: "", price: 1000, image: IMG.chicken },
-  { id: 63, category: "barbecue", name: "صندويش شيش", description: "", price: 30000, image: IMG.chicken },
-  { id: 64, category: "barbecue", name: "صندويش كباب", description: "", price: 30000, image: IMG.grill2 },
-  { id: 26, category: "barbecue", name: "دجاجة كاملة", description: "دجاج مشوي على الأصول يقدم مع خضار مشكلة وصوص المطعم الخاص.", price: 1300, image: IMG.chicken },
-  { id: 27, category: "barbecue", name: "وجبة نصف دجاجة", description: "نصف دجاجة مشوية بعناية، تقدم مع خضار مشكلة وصوصنا السري.", price: 650, image: IMG.halfChickenMeal },
+  { id: 19, category: "barbecue", name: "كباب دجاج", description: "", price: 1100, image: IMG.grill2 },
+  { id: 20, category: "barbecue", name: "كبة عل سيخ", description: "", price: 1200, image: IMG.grill1 },
+  { id: 21, category: "barbecue", name: "شيش", description: "", price: 1300, image: IMG.chicken },
+  { id: 24, category: "barbecue", name: "جوانح", description: "", price: 1100, image: IMG.chicken },
+  { id: 63, category: "barbecue", name: "صندويش شيش", description: "", price: 330, image: IMG.chicken },
+  { id: 64, category: "barbecue", name: "صندويش كباب", description: "", price: 330, image: IMG.grill2 },
+  { id: 26, category: "barbecue", name: "دجاجة كاملة", description: "دجاج مشوي على الأصول يقدم مع خضار مشكلة وصوص المطعم الخاص.", price: 1400, image: IMG.chicken },
+  { id: 27, category: "barbecue", name: "وجبة نصف دجاجة", description: "نصف دجاجة مشوية بعناية، تقدم مع خضار مشكلة وصوصنا السري.", price: 700, image: IMG.halfChickenMeal },
 
   // grilled_chicken
-  { id: 28, category: "grilled_chicken", name: "دجاجة كامل", description: "دجاج مشوي على الأصول يقدم مع خضار مشكلة وصوص المطعم الخاص.", price: 1300, image: IMG.halfGrilledChickenBbs },
-  { id: 29, category: "grilled_chicken", name: "نصف دجاجة", description: "نصف دجاجة مشوية بعناية، تقدم مع خضار مشكلة وصوصنا السري.", price: 650, image: IMG.halfGrilledChickenBbs },
+  { id: 28, category: "grilled_chicken", name: "دجاجة كامل", description: "دجاج مشوي على الأصول يقدم مع خضار مشكلة وصوص المطعم الخاص.", price: 1400, image: IMG.halfGrilledChickenBbs },
+  { id: 29, category: "grilled_chicken", name: "نصف دجاجة", description: "نصف دجاجة مشوية بعناية، تقدم مع خضار مشكلة وصوصنا السري.", price: 700, image: IMG.halfGrilledChickenBbs },
+  { id: 65, category: "grilled_chicken", name: "دجاج مسحب", description: "", price: 1600, image: IMG.halfGrilledChickenBbs },
+  { id: 66, category: "grilled_chicken", name: "نصف مسحب", description: "", price: 800, image: IMG.halfGrilledChickenBbs },
 
   // rice
   { id: 32, category: "rice", name: "رز كبسة", description: "", price: 250, image: IMG.kabsaRice },

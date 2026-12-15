@@ -79,7 +79,7 @@ export function CartDrawer() {
                   <div key={item.id} className="flex flex-col gap-2 bg-white/5 p-4 rounded-xl border border-white/5">
                     <div className="flex justify-between items-start">
                       <h3 className="text-offwhite font-display text-lg">
-                        {t(`menuItems.${item.id}.name`)}
+                        {t(`menuItems.${item.id}.name`) === `menuItems.${item.id}.name` ? item.name : t(`menuItems.${item.id}.name`)}
                       </h3>
                       <button onClick={() => removeFromCart(item.id)} className="text-red-400 hover:text-red-300 transition-colors">
                         <Trash2 size={18} />

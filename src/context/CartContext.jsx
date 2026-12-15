@@ -1,26 +1,27 @@
 import { createContext, useContext, useState, useEffect } from 'react';
-import { menuItems } from '../data/menu';
+import { useMenu } from './MenuContext';
 
 const CartContext = createContext();
-const menuItemsById = new Map(menuItems.map(item => [item.id, item]));
 
 export function CartProvider({ children }) {
+  const { menuItems } = useMenu();
   const [cartItems, setCartItems] = useState(() => {
     const savedCart = localStorage.getItem('bbs_cart');
-    if (!savedCart) return [];
-
     try {
-      return JSON.parse(savedCart).flatMap(savedItem => {
-        const currentItem = menuItemsById.get(savedItem.id);
-        return currentItem
-          ? [{ ...currentItem, quantity: savedItem.quantity }]
-          : [];
-      });
+      return savedCart ? JSON.parse(savedCart) : [];
     } catch {
       return [];
     }
   });
   const [isCartOpen, setIsCartOpen] = useState(false);
+
+  useEffect(() => {
+    const currentItemsById = new Map(menuItems.map((item) => [item.id, item]));
+    setCartItems((items) => items.flatMap((savedItem) => {
+      const currentItem = currentItemsById.get(savedItem.id);
+      return currentItem ? [{ ...currentItem, quantity: savedItem.quantity }] : [];
+    }));
+  }, [menuItems]);
 
   useEffect(() => {
     localStorage.setItem('bbs_cart', JSON.stringify(cartItems));

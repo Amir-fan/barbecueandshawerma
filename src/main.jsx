@@ -4,13 +4,19 @@ import './index.css'
 import App from './App.jsx'
 import { LanguageProvider } from './context/LanguageContext'
 import { CartProvider } from './context/CartContext'
+import { MenuProvider } from './context/MenuContext'
+import { AuthProvider } from './context/AuthContext'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <LanguageProvider>
-      <CartProvider>
-        <App />
-      </CartProvider>
+      <AuthProvider>
+        <MenuProvider>
+          <CartProvider>
+            <App />
+          </CartProvider>
+        </MenuProvider>
+      </AuthProvider>
     </LanguageProvider>
   </StrictMode>,
 )
