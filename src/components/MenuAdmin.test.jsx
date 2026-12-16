@@ -1,7 +1,9 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { MenuProvider } from "../context/MenuContext";
 import { MenuAdmin } from "./MenuAdmin";
+
+vi.mock("../lib/supabase", () => ({ isSupabaseConfigured: false, supabase: null }));
 
 describe("MenuAdmin", () => {
   it("creates and deletes a menu item through the admin interface", async () => {

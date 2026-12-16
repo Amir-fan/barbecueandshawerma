@@ -15,7 +15,7 @@ This project uses Supabase's free tier for Postgres, Auth, Realtime, and menu-im
    insert into public.menu_admins (user_id) values ('PASTE_AUTH_USER_UUID_HERE');
    ```
 
-5. Copy `.env.example` to `.env.local`, then set the **Project URL** and **Publishable key** from Supabase’s **Connect** panel. Do not use a secret/service-role key in the browser, and never commit `.env.local`.
+5. Copy `.env.example` to `.env.local`, then set the **Project URL** and **Publishable key** from Supabase’s **Connect** panel. Production builds for this restaurant use the public values in `.env.production`. Do not use a secret/service-role key in the browser, and never commit `.env.local`.
 6. Run `npm run dev`, open `/?admin=1`, sign in, and press **نشر المنيو الحالي** once. The existing menu becomes the shared live menu.
 
 The free plan is suitable for this small menu: it currently includes 500 MB database storage, 1 GB file storage, and 50,000 monthly active users. Free projects pause after one week without activity, so visit the dashboard/site periodically or use a paid service if that downtime is unacceptable.

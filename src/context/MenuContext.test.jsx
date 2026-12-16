@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { MenuProvider, useMenu } from "./MenuContext";
+
+vi.mock("../lib/supabase", () => ({ isSupabaseConfigured: false, supabase: null }));
 
 function CatalogProbe() {
   const { createItem, deleteItem, menuItems } = useMenu();

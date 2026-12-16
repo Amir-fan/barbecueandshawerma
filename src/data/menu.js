@@ -18,9 +18,8 @@ export const heroCategories = [
   { id: "salads", label: "سلطات", description: "خضار طازجة ومقرمشة." }
 ];
 
-import bbsLogo from '../assets/bbs logo white no bg.png';
-
 const foodImage = (name) => `/menu-images/${name}.jpg`;
+const bbsLogo = "/menu-images/bbs-logo.png";
 
 const IMG = {
   shawarma1: bbsLogo,
@@ -65,10 +64,10 @@ const IMG = {
   seasonalSalad: foodImage("seasonalSalad"),
   ketchup: foodImage("ketchup"),
   barbecueSauce: foodImage("barbecueSauce"),
-  italianBbs: "/Bbs/ايطالي.JPG",
-  chickenSandwichBbs: "/Bbs/صندويشة شاورما دجاج.JPG",
-  halfGrilledChickenBbs: "/Bbs/نص دجاج مشوي.JPG",
-  brakJebneh: "/Bbs/برك جبنة.JPG"
+  italianBbs: "/menu-images/italian-bbs.webp",
+  chickenSandwichBbs: "/menu-images/chicken-sandwich-bbs.webp",
+  halfGrilledChickenBbs: "/menu-images/half-grilled-chicken-bbs.webp",
+  brakJebneh: "/menu-images/brak-jebneh-bbs.webp"
 };
 
 export const menuItems = [
